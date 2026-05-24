@@ -1,0 +1,150 @@
+{
+  "summary": {
+    "totalKwh": 14820,
+    "monthlyCost": 2371.2,
+    "peakHour": "18:00",
+    "carbonOffsetKg": 940
+  },
+  "dailyConsumption": [
+    { "day": "May 01", "kwh": 478 },
+    { "day": "May 02", "kwh": 502 },
+    { "day": "May 03", "kwh": 461 },
+    { "day": "May 04", "kwh": 433 },
+    { "day": "May 05", "kwh": 489 },
+    { "day": "May 06", "kwh": 514 },
+    { "day": "May 07", "kwh": 530 },
+    { "day": "May 08", "kwh": 498 },
+    { "day": "May 09", "kwh": 472 },
+    { "day": "May 10", "kwh": 455 },
+    { "day": "May 11", "kwh": 487 },
+    { "day": "May 12", "kwh": 521 },
+    { "day": "May 13", "kwh": 544 },
+    { "day": "May 14", "kwh": 509 },
+    { "day": "May 15", "kwh": 476 },
+    { "day": "May 16", "kwh": 463 },
+    { "day": "May 17", "kwh": 491 },
+    { "day": "May 18", "kwh": 538 },
+    { "day": "May 19", "kwh": 556 },
+    { "day": "May 20", "kwh": 512 },
+    { "day": "May 21", "kwh": 484 },
+    { "day": "May 22", "kwh": 469 },
+    { "day": "May 23", "kwh": 497 },
+    { "day": "May 24", "kwh": 533 },
+    { "day": "May 25", "kwh": 561 },
+    { "day": "May 26", "kwh": 518 },
+    { "day": "May 27", "kwh": 488 },
+    { "day": "May 28", "kwh": 472 },
+    { "day": "May 29", "kwh": 503 },
+    { "day": "May 30", "kwh": 529 }
+  ],
+  "categoryBreakdown": [
+    { "category": "Lighting", "kwh": 3850 },
+    { "category": "HVAC", "kwh": 6230 },
+    { "category": "Equipment", "kwh": 3260 },
+    { "category": "Other", "kwh": 1480 }
+  ],
+  "monthComparison": [
+    { "category": "Lighting", "thisMonth": 3850, "lastMonth": 4120 },
+    { "category": "HVAC", "thisMonth": 6230, "lastMonth": 5890 },
+    { "category": "Equipment", "thisMonth": 3260, "lastMonth": 3010 },
+    { "category": "Other", "thisMonth": 1480, "lastMonth": 1390 }
+  ],
+  "alerts": [
+    {
+      "date": "2026-05-02",
+      "severity": "red",
+      "device": "HVAC Unit 3",
+      "message": "Power draw exceeded threshold by 38%",
+      "status": "Resolved"
+    },
+    {
+      "date": "2026-05-04",
+      "severity": "yellow",
+      "device": "Lighting Zone B",
+      "message": "Unusual after-hours usage detected",
+      "status": "Resolved"
+    },
+    {
+      "date": "2026-05-06",
+      "severity": "green",
+      "device": "Meter Gateway",
+      "message": "Firmware updated successfully",
+      "status": "Resolved"
+    },
+    {
+      "date": "2026-05-09",
+      "severity": "red",
+      "device": "Chiller Pump 1",
+      "message": "Sustained overload for 2 hours",
+      "status": "Open"
+    },
+    {
+      "date": "2026-05-11",
+      "severity": "yellow",
+      "device": "Equipment Line 2",
+      "message": "Consumption 22% above baseline",
+      "status": "Open"
+    },
+    {
+      "date": "2026-05-13",
+      "severity": "green",
+      "device": "Solar Inverter",
+      "message": "Offset target reached for the day",
+      "status": "Resolved"
+    },
+    {
+      "date": "2026-05-15",
+      "severity": "yellow",
+      "device": "HVAC Unit 1",
+      "message": "Filter efficiency degraded",
+      "status": "Open"
+    },
+    {
+      "date": "2026-05-18",
+      "severity": "red",
+      "device": "Main Breaker",
+      "message": "Voltage spike recorded at 18:14",
+      "status": "Resolved"
+    },
+    {
+      "date": "2026-05-21",
+      "severity": "green",
+      "device": "Lighting Zone A",
+      "message": "Schedule optimization applied",
+      "status": "Resolved"
+    },
+    {
+      "date": "2026-05-24",
+      "severity": "yellow",
+      "device": "Equipment Line 1",
+      "message": "Idle power higher than expected",
+      "status": "Open"
+    },
+    {
+      "date": "2026-05-27",
+      "severity": "red",
+      "device": "HVAC Unit 2",
+      "message": "Compressor short-cycling detected",
+      "status": "Open"
+    },
+    {
+      "date": "2026-05-29",
+      "severity": "green",
+      "device": "Meter Gateway",
+      "message": "Daily sync completed normally",
+      "status": "Resolved"
+    }
+  ],
+  "settingsOptions": {
+    "alertThresholds": ["Low", "Medium", "High"],
+    "notificationPreferences": ["Email", "SMS", "In-app"],
+    "timezones": [
+      "UTC",
+      "America/New_York",
+      "America/Chicago",
+      "America/Los_Angeles",
+      "Europe/London",
+      "Asia/Singapore"
+    ]
+  }
+}
