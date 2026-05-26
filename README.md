@@ -1,7 +1,6 @@
 # Aurora Solar — Energy Intelligence
 
-A production-quality Next.js port of the standalone Aurora Solar HTML prototype.
-Dark-themed energy monitoring dashboard with four pages: Dashboard, Breakdown,
+A production-quality Next.js app with dark-themed energy monitoring dashboard with four pages: Dashboard, Breakdown,
 Alerts, and Settings.
 
 ## Prerequisites
