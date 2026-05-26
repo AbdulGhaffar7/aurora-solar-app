@@ -1,6 +1,11 @@
 export type AlertSeverity = "red" | "yellow" | "green";
 export type AlertStatus = "Open" | "Resolved";
 
+// Visual tone applied to Badge / icon tiles. Lives here (not in components)
+// so data-layer modules like SEVERITY_TONE can reference it without pulling
+// in a client component file.
+export type BadgeTone = "muted" | "success" | "warning" | "danger" | "info";
+
 export interface Summary {
   totalKwh: number;
   monthlyCost: number;

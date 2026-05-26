@@ -1,7 +1,8 @@
-"use client";
+// Pure server component — no hooks, no event handlers. Renders client
+// components (Card, AreaChart, etc.) without becoming one itself.
 import * as React from "react";
 import { auroraData } from "@/lib/data";
-import { Card, CardHeader, Badge, Sparkline } from "@/components/ui";
+import { Card, CardHeader, Badge } from "@/components/ui";
 import { I } from "@/components/icons";
 import { AreaChart, LegendItem } from "@/components/charts";
 
@@ -11,33 +12,34 @@ const StatCard = ({
   unit,
   icon,
   iconTone = "",
-  spark,
-  sparkColor,
 }: {
   eyebrow: string;
   value: React.ReactNode;
   unit?: string;
   icon: React.ReactNode;
   iconTone?: "" | "solar" | "battery" | "grid";
-  spark?: number[];
-  sparkColor?: string;
 }) => (
   <Card>
     <div className="stat-row">
       <div className="card-eyebrow">{eyebrow}</div>
       <div className={`stat-icon ${iconTone}`}>{icon}</div>
     </div>
-    <div style={{ marginTop: 8 }}>
-      <div className="stat-value">
+    {/* Centered value block so each card reads balanced regardless of how
+        wide the number is. */}
+    <div
+      style={{
+        marginTop: 14,
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "baseline",
+        gap: 2,
+      }}
+    >
+      <div className="stat-value" style={{ textAlign: "center" }}>
         {value}
         {unit && <span className="stat-unit">{unit}</span>}
       </div>
     </div>
-    {spark && (
-      <div style={{ marginTop: 8, display: "flex", justifyContent: "flex-end" }}>
-        <Sparkline data={spark} color={sparkColor || "var(--accent)"} width={110} height={28} />
-      </div>
-    )}
   </Card>
 );
 
@@ -58,8 +60,6 @@ export default function DashboardPage() {
           value={summary.totalKwh.toLocaleString()}
           unit=" kWh"
           icon={<I.Bolt size={18} />}
-          spark={kwhSeries}
-          sparkColor="#3b82f6"
         />
         <StatCard
           eyebrow="Monthly cost"

@@ -38,6 +38,7 @@ export const Sidebar = ({ onNavigate }: { onNavigate?: () => void }) => {
               onClick={onNavigate}
               className={`nav-item ${active ? "active" : ""}`}
               title={item.label}
+              aria-current={active ? "page" : undefined}
             >
               <item.Icon size={18} />
               <span className="label">{item.label}</span>
@@ -47,15 +48,6 @@ export const Sidebar = ({ onNavigate }: { onNavigate?: () => void }) => {
         })}
       </nav>
 
-      <div className="sidebar-foot">
-        <div className="energy-mini-card">
-          <div className="label">This month</div>
-          <div className="value">{auroraData.summary.totalKwh.toLocaleString()} kWh</div>
-          <div className="pct" style={{ color: "var(--text-2)" }}>
-            Total consumption
-          </div>
-        </div>
-      </div>
     </aside>
   );
 };

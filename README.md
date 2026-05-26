@@ -44,8 +44,7 @@ Open <http://localhost:3000>.
 ├── components/
 │   ├── AppShell.tsx                  # Holds desktop collapse + mobile drawer state
 │   ├── Sidebar.tsx                   # Brand, nav, open-alerts badge, footer mini-card
-│   ├── Topbar.tsx                    # Menu, title, breadcrumb, notifications, avatar
-│   ├── NotificationsPopover.tsx      # Bell-click popover with 5 most recent alerts
+│   ├── Topbar.tsx                    # Menu, title, breadcrumb
 │   ├── AuroraMark.tsx                # Brand SVG logo
 │   ├── icons.tsx                     # Lucide-style stroke icon set
 │   ├── ui.tsx                        # Card, Badge, Button, Toggle, Select, Sparkline
@@ -54,7 +53,6 @@ Open <http://localhost:3000>.
 │   ├── types.ts                      # TypeScript interfaces for data.json
 │   └── data.ts                       # Typed import of /data.json (single source)
 ├── data.json                         # All page data — edit here to update the UI
-├── index.html                        # Original standalone prototype (kept for reference)
 ├── tailwind.config.ts                # Color palette, fonts, breakpoints
 ├── postcss.config.mjs
 ├── next.config.mjs
@@ -73,8 +71,8 @@ no database. Edit `data.json` and the UI updates on next render.
 | `summary.*`           | Dashboard 4 stat cards + Breakdown carbon-offset KPI |
 | `dailyConsumption[]`  | Dashboard 30-day area chart + sparkline              |
 | `categoryBreakdown[]` | Breakdown donut + legend                             |
-| `monthComparison[]`   | Breakdown grouped bar chart + detail table           |
-| `alerts[]`            | Alerts table + summary tiles + sidebar open-count    |
+| `monthComparison[]`   | Breakdown grouped bar chart                          |
+| `alerts[]`            | Alerts table                                         |
 | `settingsOptions.*`   | Settings threshold buttons, channel toggles, tz menu |
 
 ## Styling

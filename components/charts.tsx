@@ -52,6 +52,9 @@ export const AreaChart = ({
   height?: number;
   yUnit?: string;
 }) => {
+  // Strip non-alphanumerics from useId so the result is a valid SVG
+  // url(#…) reference. Each chart instance needs its own gradient id —
+  // reusing one across charts causes Safari to render the wrong fill.
   const gradId = React.useId().replace(/[^a-zA-Z0-9]/g, "");
   return (
     <div style={{ width: "100%", height }}>

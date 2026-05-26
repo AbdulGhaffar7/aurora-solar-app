@@ -20,7 +20,10 @@ export const AppShell = ({ children }: { children: React.ReactNode }) => {
     return () => window.removeEventListener("resize", update);
   }, []);
 
-  // Always close the drawer when the route changes (auto-close on nav select)
+  // Sidebar nav items also call onNavigate() to close the drawer
+  // immediately (no flash of the panel during route transition). This
+  // effect is the safety net for navigation that happens any other way —
+  // browser back/forward, programmatic router.push, etc.
   const pathname = usePathname();
   React.useEffect(() => {
     setDrawerOpen(false);

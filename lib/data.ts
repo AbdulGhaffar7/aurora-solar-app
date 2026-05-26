@@ -1,9 +1,13 @@
 import raw from "@/data.json";
-import type { AuroraData } from "./types";
+import type { AlertSeverity, AuroraData, BadgeTone } from "./types";
 
+// data.json is bundled at build time, so this cast is the one place we
+// trust the shape — if data.json drifts from AuroraData, downstream code
+// will fail to typecheck and we'll catch it well before runtime.
 export const auroraData = raw as AuroraData;
 
-// Category palette ported from prototype
+// Category palette ported from the prototype. Keyed by the literal category
+// names that appear in data.json's categoryBreakdown / monthComparison.
 export const CATEGORY_COLOR: Record<string, string> = {
   Lighting: "#fbbf24",
   HVAC: "#3b82f6",
@@ -11,13 +15,15 @@ export const CATEGORY_COLOR: Record<string, string> = {
   Other: "#a78bfa",
 };
 
-export const SEVERITY_TONE: Record<string, "danger" | "warning" | "success"> = {
+// Severity uses the same tone palette as Badge — typed by AlertSeverity so
+// callers get a non-undefined tone back (no `as BadgeTone` cast needed).
+export const SEVERITY_TONE: Record<AlertSeverity, BadgeTone> = {
   red: "danger",
   yellow: "warning",
   green: "success",
 };
 
-export const SEVERITY_LABEL: Record<string, string> = {
+export const SEVERITY_LABEL: Record<AlertSeverity, string> = {
   red: "High",
   yellow: "Medium",
   green: "Low",

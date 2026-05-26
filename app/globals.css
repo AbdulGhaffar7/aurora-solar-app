@@ -116,8 +116,10 @@ input, select, textarea { font-family: inherit; }
   opacity: 1;
   transition: opacity 160ms ease;
 }
-/* In collapsed (icon-only) mode, *remove* labels from layout so they
-   don't push the icon outside the 64px-wide sidebar. */
+/* Icon-only collapsed mode only applies on desktop. Below 769px the sidebar
+   is a drawer (full width when open) so labels should stay visible — gating
+   the rules to the desktop range prevents the drawer from rendering as a
+   stripe of icons when it slides in. */
 @media (min-width: 769px) {
   .collapsed .sidebar-brand .brand-name,
   .collapsed .sidebar-section-label,
